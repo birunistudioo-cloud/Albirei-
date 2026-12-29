@@ -16,6 +16,11 @@
     .ar-status-ping { animation: none !important; }
     .ar-marquee-track { animation: none !important; }
     .ar-marquee-vtrack { animation: none !important; }
+    .ar-spinner { animation-duration: 2.4s !important; }
+  }
+  .ar-spinner { animation: ar-spin 0.8s linear infinite; }
+  @keyframes ar-spin {
+    to { transform: rotate(360deg); }
   }
   @keyframes ar-status-ping {
     0% { transform: scale(1); opacity: 0.7; }
@@ -79,6 +84,15 @@ import htm from 'https://esm.sh/htm@3.1.1';
 const html = htm.bind(h);
 const DCLogic = PreactComponent;
 
+// ====== PENGATURAN PENGIRIMAN FORM KOMISI ======
+// Tempel alamat Formspree di antara tanda kutip di bawah, contoh:
+//   const AR_FORMSPREE_ENDPOINT = 'https://formspree.io/f/abcdwxyz';
+// Selama masih kosong, form tidak mengaku terkirim: klien diminta
+// menyalin detailnya dan mengirimnya sendiri lewat Discord.
+const AR_FORMSPREE_ENDPOINT = '';
+const AR_DISCORD_URL = 'https://discord.gg/Fc68wRC7Zx';
+// ===============================================
+
 
 const AR_I18N = {
   en: {
@@ -141,6 +155,12 @@ const AR_I18N = {
     commissionSuccessText: "Your request details were copied to your clipboard \u2014 paste them into the AlbiRei Discord to send.",
     commissionCopyFailTitle: "Almost done \u2014 copy this",
     commissionCopyFailText: "Your browser blocked automatic copying. Select the text below, copy it, and paste it into the AlbiRei Discord so your request reaches me.",
+    commissionSendingText: "Sending your request\u2026",
+    commissionSentTitle: "Request sent!",
+    commissionSentText: "I have received your request and will reply to you on Discord. Thank you!",
+    commissionManualTitle: "One more step",
+    commissionManualText: "Your request was not sent automatically. Copy the details below and send them to me on the AlbiRei Discord \u2014 that way nothing gets lost.",
+    commissionDiscordBtn: "Open Discord",
     commissionErrorAgree: "Please tick the box above before sending.",
     portfolioHeading: "Portfolio", portfolioSub: "A peek at recent work \u2014 illustrations, overlays, logos and more",
     chip1: "Stream Overlay", caption1: "Starting Soon Screen", captionBrb: "Be Right Back Screen", captionEndingSoon: "Ending Soon Screen",
@@ -227,6 +247,12 @@ const AR_I18N = {
     commissionSuccessText: "\u4F9D\u983C\u5185\u5BB9\u3092\u30AF\u30EA\u30C3\u30D7\u30DC\u30FC\u30C9\u306B\u30B3\u30D4\u30FC\u3057\u307E\u3057\u305F\u3002AlbiRei\u306EDiscord\u306B\u8CBC\u308A\u4ED8\u3051\u3066\u9001\u4FE1\u3057\u3066\u304F\u3060\u3055\u3044\u3002",
     commissionCopyFailTitle: "\u3042\u3068\u5C11\u3057 \u2014 \u3053\u3061\u3089\u3092\u30B3\u30D4\u30FC",
     commissionCopyFailText: "\u304A\u4F7F\u3044\u306E\u30D6\u30E9\u30A6\u30B6\u304C\u81EA\u52D5\u30B3\u30D4\u30FC\u3092\u30D6\u30ED\u30C3\u30AF\u3057\u307E\u3057\u305F\u3002\u4E0B\u306E\u30C6\u30AD\u30B9\u30C8\u3092\u9078\u629E\u3057\u3066\u30B3\u30D4\u30FC\u3057\u3001AlbiRei\u306EDiscord\u306B\u8CBC\u308A\u4ED8\u3051\u3066\u304F\u3060\u3055\u3044\u3002",
+    commissionSendingText: "\u9001\u4FE1\u4E2D\u2026",
+    commissionSentTitle: "\u9001\u4FE1\u3057\u307E\u3057\u305F\uFF01",
+    commissionSentText: "\u3054\u4F9D\u983C\u3092\u53D7\u3051\u53D6\u308A\u307E\u3057\u305F\u3002Discord\u3067\u3054\u9023\u7D61\u3057\u307E\u3059\u3002\u3042\u308A\u304C\u3068\u3046\u3054\u3056\u3044\u307E\u3059\uFF01",
+    commissionManualTitle: "\u3042\u30681\u30B9\u30C6\u30C3\u30D7",
+    commissionManualText: "\u81EA\u52D5\u9001\u4FE1\u3067\u304D\u307E\u305B\u3093\u3067\u3057\u305F\u3002\u4E0B\u306E\u5185\u5BB9\u3092\u30B3\u30D4\u30FC\u3057\u3066\u3001AlbiRei\u306EDiscord\u306B\u9001\u3063\u3066\u304F\u3060\u3055\u3044\u3002",
+    commissionDiscordBtn: "Discord\u3092\u958B\u304F",
     commissionErrorAgree: "\u9001\u4FE1\u524D\u306B\u4E0A\u306E\u30C1\u30A7\u30C3\u30AF\u30DC\u30C3\u30AF\u30B9\u306B\u30C1\u30A7\u30C3\u30AF\u3092\u5165\u308C\u3066\u304F\u3060\u3055\u3044\u3002",
     portfolioHeading: "\u30DD\u30FC\u30C8\u30D5\u30A9\u30EA\u30AA", portfolioSub: "\u6700\u8FD1\u306E\u4F5C\u54C1\u7D39\u4ECB \u2014 \u30A4\u30E9\u30B9\u30C8\u3001\u914D\u4FE1\u753B\u9762\u3001\u30ED\u30B4\u306A\u3069",
     chip1: "\u914D\u4FE1\u30AA\u30FC\u30D0\u30FC\u30EC\u30A4", caption1: "\u914D\u4FE1\u958B\u59CB\u753B\u9762", captionBrb: "\u96E2\u5E2D\u753B\u9762", captionEndingSoon: "\u914D\u4FE1\u7D42\u4E86\u753B\u9762",
@@ -313,6 +339,12 @@ const AR_I18N = {
     commissionSuccessText: "Los detalles de tu solicitud se copiaron al portapapeles \u2014 p\u00E9galos en el Discord de AlbiRei para enviarlos.",
     commissionCopyFailTitle: "Casi listo \u2014 copia esto",
     commissionCopyFailText: "Tu navegador bloque\u00F3 la copia autom\u00E1tica. Selecciona el texto de abajo, c\u00F3pialo y p\u00E9galo en el Discord de AlbiRei para que tu solicitud me llegue.",
+    commissionSendingText: "Enviando tu solicitud\u2026",
+    commissionSentTitle: "\u00A1Solicitud enviada!",
+    commissionSentText: "He recibido tu solicitud y te responder\u00E9 por Discord. \u00A1Gracias!",
+    commissionManualTitle: "Un paso m\u00E1s",
+    commissionManualText: "Tu solicitud no se envi\u00F3 autom\u00E1ticamente. Copia los detalles de abajo y env\u00EDamelos por el Discord de AlbiRei para que no se pierda nada.",
+    commissionDiscordBtn: "Abrir Discord",
     commissionErrorAgree: "Marca la casilla de arriba antes de enviar.",
     portfolioHeading: "Portafolio", portfolioSub: "Un vistazo a trabajos recientes \u2014 ilustraciones, overlays, logos y m\u00E1s",
     chip1: "Overlay de Stream", caption1: "Pantalla de Inicio", captionBrb: "Pantalla de Regreso", captionEndingSoon: "Pantalla de Finalizaci\u00F3n",
@@ -399,6 +431,12 @@ const AR_I18N = {
     commissionSuccessText: "Les d\u00E9tails de votre demande ont \u00E9t\u00E9 copi\u00E9s \u2014 collez-les dans le Discord d'AlbiRei pour les envoyer.",
     commissionCopyFailTitle: "Presque fini \u2014 copiez ceci",
     commissionCopyFailText: "Votre navigateur a bloqu\u00E9 la copie automatique. S\u00E9lectionnez le texte ci-dessous, copiez-le et collez-le dans le Discord d'AlbiRei pour que votre demande me parvienne.",
+    commissionSendingText: "Envoi de votre demande\u2026",
+    commissionSentTitle: "Demande envoy\u00E9e !",
+    commissionSentText: "J'ai bien re\u00E7u votre demande et je vous r\u00E9pondrai sur Discord. Merci !",
+    commissionManualTitle: "Encore une \u00E9tape",
+    commissionManualText: "Votre demande n'a pas \u00E9t\u00E9 envoy\u00E9e automatiquement. Copiez les d\u00E9tails ci-dessous et envoyez-les-moi sur le Discord d'AlbiRei pour que rien ne se perde.",
+    commissionDiscordBtn: "Ouvrir Discord",
     commissionErrorAgree: "Veuillez cocher la case ci-dessus avant d'envoyer.",
     portfolioHeading: "Portfolio", portfolioSub: "Un aper\u00E7u des travaux r\u00E9cents \u2014 illustrations, overlays, logos et plus",
     chip1: "Overlay de Stream", caption1: "\u00C9cran de D\u00E9marrage", captionBrb: "\u00C9cran de Pause", captionEndingSoon: "\u00C9cran de Fin",
@@ -485,6 +523,12 @@ const AR_I18N = {
     commissionSuccessText: "Deine Anfrage wurde in die Zwischenablage kopiert \u2014 f\u00FCge sie im AlbiRei-Discord ein, um sie zu senden.",
     commissionCopyFailTitle: "Fast geschafft \u2014 kopiere dies",
     commissionCopyFailText: "Dein Browser hat das automatische Kopieren blockiert. Markiere den Text unten, kopiere ihn und f\u00FCge ihn im AlbiRei-Discord ein, damit deine Anfrage bei mir ankommt.",
+    commissionSendingText: "Deine Anfrage wird gesendet\u2026",
+    commissionSentTitle: "Anfrage gesendet!",
+    commissionSentText: "Ich habe deine Anfrage erhalten und melde mich auf Discord bei dir. Danke!",
+    commissionManualTitle: "Noch ein Schritt",
+    commissionManualText: "Deine Anfrage wurde nicht automatisch gesendet. Kopiere die Angaben unten und schicke sie mir im AlbiRei-Discord, damit nichts verloren geht.",
+    commissionDiscordBtn: "Discord \u00F6ffnen",
     commissionErrorAgree: "Bitte aktiviere oben das K\u00E4stchen, bevor du sendest.",
     portfolioHeading: "Portfolio", portfolioSub: "Ein Einblick in aktuelle Arbeiten \u2014 Illustrationen, Overlays, Logos und mehr",
     chip1: "Stream-Overlay", caption1: "Startbildschirm", captionBrb: "Pausenbildschirm", captionEndingSoon: "Endbildschirm",
@@ -632,13 +676,13 @@ class Component extends DCLogic {
   openContact() { this.setState({ contactOpen: true }); }
   goToTermsPage() { this.setState({ viewTerms: true }); window.scrollTo(0, 0); }
   backToSite() { this.setState({ viewTerms: false }); }
-  openCommission() { this.setState({ commissionOpen: true }); }
+  openCommission() { this.setState({ commissionOpen: true, commissionStage: null, commissionError: false }); }
   closeCommission() { this.setState({ commissionOpen: false }); }
-  openCommissionFromContact() { this.setState({ contactOpen: false, commissionOpen: true }); }
+  openCommissionFromContact() { this.setState({ contactOpen: false, commissionOpen: true, commissionStage: null, commissionError: false }); }
   changeCommissionOption(e) { this.setState({ commissionOptionKey: e.target.value }); }
   openPriceCalc() { this.setState({ priceCalcOpen: true }); }
   closePriceCalc() { this.setState({ priceCalcOpen: false }); }
-  openCommissionFromCalc() { this.setState({ priceCalcOpen: false, commissionOpen: true }); }
+  openCommissionFromCalc() { this.setState({ priceCalcOpen: false, commissionOpen: true, commissionStage: null, commissionError: false }); }
   openBgCalc() { this.setState({ bgCalcOpen: true }); }
   closeBgCalc() { this.setState({ bgCalcOpen: false }); }
   openLightboxGroup(slides, chip) { this.setState({ lightboxOpen: true, lightboxGroup: slides, lightboxGroupIndex: 0, lightboxChip: chip }); }
@@ -655,14 +699,14 @@ class Component extends DCLogic {
     if (group.length < 2) return;
     this.setState({ lightboxGroupIndex: (idx - 1 + group.length) % group.length });
   }
-  openCommissionFromBgCalc() { this.setState({ bgCalcOpen: false, commissionOpen: true }); }
+  openCommissionFromBgCalc() { this.setState({ bgCalcOpen: false, commissionOpen: true, commissionStage: null, commissionError: false }); }
   toggleBgComplex() { this.setState({ bgComplex: !this.state.bgComplex }); }
   toggleBgLoop() { this.setState({ bgLoop: !this.state.bgLoop }); }
   toggleBgNight() { this.setState({ bgNight: !this.state.bgNight }); }
   toggleBgPsd() { this.setState({ bgPsd: !this.state.bgPsd }); }
   openLogoCalc() { this.setState({ logoCalcOpen: true }); }
   closeLogoCalc() { this.setState({ logoCalcOpen: false }); }
-  openCommissionFromLogoCalc() { this.setState({ logoCalcOpen: false, commissionOpen: true }); }
+  openCommissionFromLogoCalc() { this.setState({ logoCalcOpen: false, commissionOpen: true, commissionStage: null, commissionError: false }); }
   toggleLogoComplex() { this.setState({ logoComplex: !this.state.logoComplex }); }
   toggleLogoLoop() { this.setState({ logoLoop: !this.state.logoLoop }); }
   toggleLogoPet() { this.setState({ logoPet: !this.state.logoPet }); }
@@ -735,10 +779,41 @@ class Component extends DCLogic {
     }
     lines.push('', 'Appearance & requests:', data.get('details') || '');
     const text = lines.join('\n');
-    const copied = this.copyCommissionText(text);
-    this.setState({ commissionError: false, commissionSent: true, commissionText: text, commissionCopyFailed: !copied });
-    window.open('https://discord.gg/Fc68wRC7Zx', '_blank');
+    const fields = {};
+    lines.forEach((line) => {
+      const i = line.indexOf(': ');
+      if (i > 0) fields[line.slice(0, i)] = line.slice(i + 2);
+    });
+    fields['Appearance & requests'] = data.get('details') || '';
+    fields.email = data.get('email') || '';
+    fields._subject = 'Commission request — ' + (data.get('name') || 'no name');
+    this.setState({ commissionError: false, commissionText: text, commissionStage: 'sending' });
+    this.sendCommission(fields, text);
   }
+  sendCommission(fields, text) {
+    if (!AR_FORMSPREE_ENDPOINT) { this.setState({ commissionStage: 'manual' }); return; }
+    let settled = false;
+    const finish = (stage) => {
+      if (settled) return;
+      settled = true;
+      clearTimeout(this._sendTimer);
+      this.setState({ commissionStage: stage });
+    };
+    this._sendTimer = setTimeout(() => finish('manual'), 15000);
+    try {
+      fetch(AR_FORMSPREE_ENDPOINT, {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json', 'Accept': 'application/json' },
+        body: JSON.stringify(fields),
+      }).then(
+        (res) => finish(res && res.ok ? 'sent' : 'manual'),
+        () => finish('manual')
+      );
+    } catch (err) {
+      finish('manual');
+    }
+  }
+  openDiscord() { window.open(AR_DISCORD_URL, '_blank', 'noopener'); }
   copyCommissionText(text) {
     if (navigator.clipboard && navigator.clipboard.writeText) {
       navigator.clipboard.writeText(text).then(
@@ -967,10 +1042,12 @@ class Component extends DCLogic {
       openCommission: this.openCommission.bind(this),
       closeCommission: this.closeCommission.bind(this),
       openCommissionFromContact: this.openCommissionFromContact.bind(this),
-      commissionSent: !!this.state.commissionSent,
-      commissionFormVisible: !this.state.commissionSent,
-      commissionCopyFailed: !!this.state.commissionCopyFailed,
-      commissionCopyOk: !this.state.commissionCopyFailed,
+      commissionStageSending: this.state.commissionStage === 'sending',
+      commissionStageSent: this.state.commissionStage === 'sent',
+      commissionStageManual: this.state.commissionStage === 'manual',
+      commissionPanelVisible: !!this.state.commissionStage,
+      commissionFormVisible: !this.state.commissionStage,
+      openDiscord: this.openDiscord.bind(this),
       commissionText: this.state.commissionText ?? '',
       retryCopyCommission: this.retryCopyCommission.bind(this),
       selectCommissionText: this.selectCommissionText.bind(this),
@@ -3130,17 +3207,24 @@ const ArApp = (vals) => html`
       <h2 style="font-family: 'Fraunces', sans-serif; font-size: 32px; color: ${vals.colorDeepSea}; text-align: center; margin: 0 0 12px;">${vals.commissionHeading}</h2>
       <p style="text-align: center; color: ${vals.colorDeepSea}; font-weight: 600; margin: 0 0 36px;">${vals.commissionSub}</p>
 
-      ${vals.commissionSent ? html`
+      ${vals.commissionPanelVisible ? html`
         <div style="background: #ffffff; border-radius: 24px; padding: 48px 40px; text-align: center; box-shadow: 0 10px 30px rgba(49,93,120,0.12);">
-          ${vals.commissionCopyOk ? html`
-          <p style="font-family: 'Fraunces', sans-serif; font-size: 26px; color: ${vals.colorDeepSea}; margin: 0 0 12px;">${vals.commissionSuccessTitle}</p>
-          <p style="color: ${vals.colorDeepSea}; opacity: 0.8; line-height: 1.7; margin: 0;">${vals.commissionSuccessText}</p>
+          ${vals.commissionStageSending ? html`
+          <div class="ar-spinner" style="width: 34px; height: 34px; margin: 0 auto 18px; border: 3px solid ${vals.colorSeafoam}; border-top-color: ${vals.colorDeepSea}; border-radius: 50%;"></div>
+          <p style="color: ${vals.colorDeepSea}; opacity: 0.85; line-height: 1.7; margin: 0; font-weight: 600;">${vals.commissionSendingText}</p>
           ` : null}
-          ${vals.commissionCopyFailed ? html`
-          <p style="font-family: 'Fraunces', sans-serif; font-size: 26px; color: ${vals.colorDeepSea}; margin: 0 0 12px;">${vals.commissionCopyFailTitle}</p>
-          <p style="color: ${vals.colorDeepSea}; opacity: 0.8; line-height: 1.7; margin: 0 0 20px;">${vals.commissionCopyFailText}</p>
+          ${vals.commissionStageSent ? html`
+          <p style="font-family: 'Fraunces', sans-serif; font-size: 26px; color: ${vals.colorDeepSea}; margin: 0 0 12px;">${vals.commissionSentTitle}</p>
+          <p style="color: ${vals.colorDeepSea}; opacity: 0.8; line-height: 1.7; margin: 0;">${vals.commissionSentText}</p>
+          ` : null}
+          ${vals.commissionStageManual ? html`
+          <p style="font-family: 'Fraunces', sans-serif; font-size: 26px; color: ${vals.colorDeepSea}; margin: 0 0 12px;">${vals.commissionManualTitle}</p>
+          <p style="color: ${vals.colorDeepSea}; opacity: 0.8; line-height: 1.7; margin: 0 0 20px;">${vals.commissionManualText}</p>
           <textarea readonly rows="10" value="${vals.commissionText}" onClick="${vals.selectCommissionText}" style="width: 100%; box-sizing: border-box; padding: 14px 16px; border-radius: 12px; border: 2px solid ${vals.colorSeafoam}; font-family: 'Jost', sans-serif; font-size: 13px; line-height: 1.6; color: ${vals.colorDeepSea}; background: #F7FAFC; resize: vertical; text-align: left;"></textarea>
-          <button onClick="${vals.retryCopyCommission}" type="button" class="ar-btn-filled" style="margin-top: 16px; background: ${vals.colorDeepSea}; color: #ffffff; padding: 12px 26px; border-radius: 999px; font-weight: 700; border: none; cursor: pointer; font-family: 'Jost', sans-serif; font-size: 14px;">${vals.commissionCopyBtnLabel}</button>
+          <div style="display: flex; flex-wrap: wrap; gap: 12px; justify-content: center; margin-top: 16px;">
+            <button onClick="${vals.retryCopyCommission}" type="button" class="ar-btn-outline" style="background: #ffffff; color: ${vals.colorDeepSea}; border: 2px solid ${vals.colorOcean}; padding: 12px 26px; border-radius: 999px; font-weight: 700; cursor: pointer; font-family: 'Jost', sans-serif; font-size: 14px;">${vals.commissionCopyBtnLabel}</button>
+            <button onClick="${vals.openDiscord}" type="button" class="ar-btn-filled" style="background: ${vals.colorDeepSea}; color: #ffffff; padding: 12px 26px; border-radius: 999px; font-weight: 700; border: none; cursor: pointer; font-family: 'Jost', sans-serif; font-size: 14px;">${vals.commissionDiscordBtn}</button>
+          </div>
           ` : null}
         </div>
       ` : null}
