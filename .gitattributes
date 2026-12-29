@@ -1,0 +1,4 @@
+*.mp4 -diff
+*.gif -diff
+*.png -diff
+*.jpg -diff
