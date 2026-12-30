@@ -1,0 +1,25 @@
+# ===== DAFTAR PESANAN ALBIREI =====
+#
+# Satu baris = satu pesanan. Urutannya begini, dipisah tanda | (garis tegak):
+#
+#   kode | status | catatan | tautan invoice
+#
+# Contoh:
+#   k7d93mx1 | Tahap sketsa | Sketsa awal sudah kukirim ke Discord, tunggu kabarmu ya | https://...
+#
+# Aturan singkat:
+# - Baris yang diawali tanda # hanya catatan untukmu, tidak muncul di situs.
+# - Kolom tautan invoice boleh dikosongkan.
+# - Kode dibuat olehmu, bebas, asal sulit ditebak dan tidak sama dengan yang lain.
+# - JANGAN tulis nama, email, atau hal pribadi klien di sini.
+#   Berkas ini bisa dibaca siapa saja yang tahu alamatnya.
+# - Setelah mengubah berkas ini, klik update.cmd supaya tampil di situs.
+#
+# Cara memberi kode ke klien: kirimkan tautan ini lewat email,
+# dengan kodenya diganti punya dia.
+#
+#   https://albirei.com/?pesanan=k7d93mx1
+#
+# ===================================
+
+k7d93mx1 | Menunggu DP | Invoice sudah dikirim ke emailmu. Pengerjaan dimulai setelah DP masuk. |
