@@ -727,50 +727,64 @@ class Component extends DCLogic {
     if (!agree) { this.setState({ commissionError: true }); return; }
     const usage = this.state.commissionUsage === 'commercial' ? 'Commercial use' : 'Personal use';
     const turnaround = this.state.commissionTurnaround === 'rush' ? 'Rush' : 'Standard';
+    const en = AR_I18N.en;
+    const optionKey = data.get('option') || '';
+    const optionNames = {
+      pfp: en.filterPfp, stream: en.filterStream, panels: en.filterPanels,
+      banner: en.filterBanner, background: en.filterBackground,
+      emotes: en.filterEmotes, logo: en.filterLogo, other: en.commissionOptionOther,
+    };
+    const optionLabel = optionNames[optionKey] || optionKey;
     const lines = [
       'Name: ' + (data.get('name') || ''),
       'Email: ' + (data.get('email') || ''),
       'Contact method: ' + (data.get('contactMethod') || '-'),
       'Handle: ' + (data.get('handle') || '-'),
-      'Option: ' + (data.get('option') || ''),
+      'Option: ' + optionLabel,
       'Usage: ' + usage,
       'Turnaround: ' + turnaround,
     ];
     const rushFee = this.state.commissionTurnaround === 'rush' ? 50 : 0;
+    const items = [];
     if (this.state.commissionOptionKey === 'stream') {
       const body = this.state.calcBody ?? 'bust';
       const bodyLabel = body === 'half' ? 'Half Body' : body === 'full' ? 'Full Body' : 'Bust Up';
       const addTextCount = this.state.calcAddTextCount ?? 0;
-      const addOns = [];
-      if (this.state.calcBgComplex) addOns.push('BG Complex');
-      if (this.state.calcAnimation) addOns.push('Animation');
-      if (addTextCount > 0) addOns.push('Add Text x' + addTextCount);
-      if (rushFee) addOns.push('Rush Fee');
+      items.push({ label: optionLabel + ' \u2014 ' + bodyLabel, amount: 50 + (body === 'half' ? 20 : body === 'full' ? 40 : 0) });
+      if (this.state.calcBgComplex) items.push({ label: 'BG Complex', amount: 45 });
+      if (this.state.calcAnimation) items.push({ label: 'Animation', amount: 75 });
+      if (addTextCount > 0) items.push({ label: 'Add Text x' + addTextCount, amount: addTextCount * 15 });
       lines.push('Body type: ' + bodyLabel);
-      lines.push('Add-ons: ' + (addOns.length ? addOns.join(', ') : 'None'));
-      lines.push('Estimated total: $' + (50 + (body === 'half' ? 20 : body === 'full' ? 40 : 0) + (this.state.calcBgComplex ? 45 : 0) + (this.state.calcAnimation ? 75 : 0) + addTextCount * 15 + rushFee));
     }
     if (this.state.commissionOptionKey === 'background') {
-      const addOns = [];
-      if (this.state.bgComplex) addOns.push('Complex Background');
-      if (this.state.bgLoop) addOns.push('Loop Animation');
-      if (this.state.bgNight) addOns.push('Night Version');
-      if (this.state.bgPsd) addOns.push('PSD File');
-      if (rushFee) addOns.push('Rush Fee');
-      const total = 95 + (this.state.bgComplex ? 50 : 0) + (this.state.bgLoop ? 75 : 0) + (this.state.bgNight ? 47.5 : 0) + (this.state.bgPsd ? 50 : 0) + rushFee;
-      lines.push('Add-ons: ' + (addOns.length ? addOns.join(', ') : 'None'));
-      lines.push('Estimated total: $' + (Number.isInteger(total) ? total : total.toFixed(1)));
+      items.push({ label: optionLabel, amount: 95 });
+      if (this.state.bgComplex) items.push({ label: 'Complex Background', amount: 50 });
+      if (this.state.bgLoop) items.push({ label: 'Loop Animation', amount: 75 });
+      if (this.state.bgNight) items.push({ label: 'Night Version', amount: 47.5 });
+      if (this.state.bgPsd) items.push({ label: 'PSD File', amount: 50 });
     }
     if (this.state.commissionOptionKey === 'logo') {
-      const addOns = [];
-      if (this.state.logoComplex) addOns.push('Complex Logo');
-      if (this.state.logoLoop) addOns.push('Loop Animation');
-      if (this.state.logoPet) addOns.push('Additional Pet');
-      if (this.state.logoPsd) addOns.push('PSD File');
-      if (rushFee) addOns.push('Rush Fee');
-      const total = 40 + (this.state.logoComplex ? 40 : 0) + (this.state.logoLoop ? 50 : 0) + (this.state.logoPet ? 15 : 0) + (this.state.logoPsd ? 50 : 0) + rushFee;
-      lines.push('Add-ons: ' + (addOns.length ? addOns.join(', ') : 'None'));
-      lines.push('Estimated total: $' + (Number.isInteger(total) ? total : total.toFixed(1)));
+      items.push({ label: optionLabel, amount: 40 });
+      if (this.state.logoComplex) items.push({ label: 'Complex Logo', amount: 40 });
+      if (this.state.logoLoop) items.push({ label: 'Loop Animation', amount: 50 });
+      if (this.state.logoPet) items.push({ label: 'Additional Pet', amount: 15 });
+      if (this.state.logoPsd) items.push({ label: 'PSD File', amount: 50 });
+    }
+    if (items.length && rushFee) items.push({ label: 'Rush Fee', amount: rushFee });
+    const money = (n) => '$' + (Number.isInteger(n) ? String(n) : n.toFixed(2));
+    let invoiceBlock;
+    if (items.length) {
+      const total = items.reduce((sum, it) => sum + it.amount, 0);
+      const width = items.reduce((w, it) => Math.max(w, it.label.length), 5) + 3;
+      const row = (label, amount) => label + ' '.repeat(Math.max(1, width - label.length)) + money(amount);
+      const rows = items.map((it) => row(it.label, it.amount));
+      const totalRow = row('TOTAL', total);
+      const ruleWidth = rows.concat(totalRow).reduce((w, line) => Math.max(w, line.length), 0);
+      invoiceBlock = rows.join('\n') + '\n' + '-'.repeat(ruleWidth) + '\n' + totalRow;
+      lines.push('Add-ons: ' + (items.slice(1).map((it) => it.label).join(', ') || 'None'));
+      lines.push('Estimated total: ' + money(total));
+    } else {
+      invoiceBlock = optionLabel + '\n\nBelum ada harga untuk paket ini di situs.\nTentukan sendiri harganya sebelum mengirim invoice.';
     }
     lines.push('', 'Appearance & requests:', data.get('details') || '');
     const text = lines.join('\n');
@@ -780,6 +794,7 @@ class Component extends DCLogic {
       if (i > 0) fields[line.slice(0, i)] = line.slice(i + 2);
     });
     fields['Appearance & requests'] = data.get('details') || '';
+    fields['INVOICE \u2014 siap salin ke PayPal'] = invoiceBlock;
     fields.email = data.get('email') || '';
     fields._subject = 'Commission request — ' + (data.get('name') || 'no name');
     this.setState({ commissionError: false, commissionText: text, commissionStage: 'sending' });
