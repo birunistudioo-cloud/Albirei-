@@ -91,8 +91,6 @@ const DCLogic = PreactComponent;
 // menyalin detailnya dan mengirimnya sendiri lewat Discord.
 const AR_FORMSPREE_ENDPOINT = 'https://formspree.io/f/mljnzqvb';
 const AR_DISCORD_URL = 'https://discord.gg/Fc68wRC7Zx';
-const AR_ORDER_KEY = 'ar_pesanan';
-const AR_ORDER_SEEN_KEY = 'ar_pesanan_dilihat_';
 // ===============================================
 
 
@@ -162,16 +160,6 @@ const AR_I18N = {
     commissionFailTitle: "Couldn\u2019t send automatically",
     commissionFailText: "Something went wrong along the way. Nothing is lost \u2014 copy the details below and send them to me on the AlbiRei Discord.",
     commissionDiscordBtn: "Open Discord",
-    orderBellLabel: "Your order",
-    orderPanelTitle: "Your order",
-    orderCodeLabel: "Order code",
-    orderStatusLabel: "Status",
-    orderNoteLabel: "Note from AlbiRei",
-    orderInvoiceBtn: "Open invoice",
-    orderLoadingText: "Loading\u2026",
-    orderNotFound: "Nothing here yet for this code. If you have just received it, please check again a little later.",
-    orderFailedText: "Your order could not be loaded just now. Please try again in a moment.",
-    orderForgetBtn: "Forget this order",
     commissionErrorAgree: "Please tick the box above before sending.",
     portfolioHeading: "Portfolio", portfolioSub: "A peek at recent work \u2014 illustrations, overlays, logos and more",
     chip1: "Stream Overlay", caption1: "Starting Soon Screen", captionBrb: "Be Right Back Screen", captionEndingSoon: "Ending Soon Screen",
@@ -263,16 +251,6 @@ const AR_I18N = {
     commissionFailTitle: "\u81EA\u52D5\u9001\u4FE1\u3067\u304D\u307E\u305B\u3093\u3067\u3057\u305F",
     commissionFailText: "\u9001\u4FE1\u4E2D\u306B\u554F\u984C\u304C\u8D77\u304D\u307E\u3057\u305F\u3002\u5185\u5BB9\u306F\u6B8B\u3063\u3066\u3044\u307E\u3059\u3002\u4E0B\u306E\u5185\u5BB9\u3092\u30B3\u30D4\u30FC\u3057\u3066\u3001AlbiRei\u306EDiscord\u306B\u9001\u3063\u3066\u304F\u3060\u3055\u3044\u3002",
     commissionDiscordBtn: "Discord\u3092\u958B\u304F",
-    orderBellLabel: "\u3054\u4F9D\u983C\u72B6\u6CC1",
-    orderPanelTitle: "\u3054\u4F9D\u983C\u72B6\u6CC1",
-    orderCodeLabel: "\u4F9D\u983C\u30B3\u30FC\u30C9",
-    orderStatusLabel: "\u72B6\u6CC1",
-    orderNoteLabel: "AlbiRei\u304B\u3089\u306E\u9023\u7D61",
-    orderInvoiceBtn: "\u8ACB\u6C42\u66F8\u3092\u958B\u304F",
-    orderLoadingText: "\u8AAD\u307F\u8FBC\u307F\u4E2D\u2026",
-    orderNotFound: "\u3053\u306E\u30B3\u30FC\u30C9\u306E\u60C5\u5831\u306F\u307E\u3060\u3042\u308A\u307E\u305B\u3093\u3002\u53D7\u3051\u53D6\u3063\u305F\u3070\u304B\u308A\u306E\u5834\u5408\u306F\u3001\u5C11\u3057\u5F8C\u3067\u3054\u78BA\u8A8D\u304F\u3060\u3055\u3044\u3002",
-    orderFailedText: "\u305F\u3060\u3044\u307E\u8AAD\u307F\u8FBC\u3081\u307E\u305B\u3093\u3067\u3057\u305F\u3002\u3057\u3070\u3089\u304F\u3057\u3066\u304B\u3089\u304A\u8A66\u3057\u304F\u3060\u3055\u3044\u3002",
-    orderForgetBtn: "\u3053\u306E\u4F9D\u983C\u3092\u524A\u9664",
     commissionErrorAgree: "\u9001\u4FE1\u524D\u306B\u4E0A\u306E\u30C1\u30A7\u30C3\u30AF\u30DC\u30C3\u30AF\u30B9\u306B\u30C1\u30A7\u30C3\u30AF\u3092\u5165\u308C\u3066\u304F\u3060\u3055\u3044\u3002",
     portfolioHeading: "\u30DD\u30FC\u30C8\u30D5\u30A9\u30EA\u30AA", portfolioSub: "\u6700\u8FD1\u306E\u4F5C\u54C1\u7D39\u4ECB \u2014 \u30A4\u30E9\u30B9\u30C8\u3001\u914D\u4FE1\u753B\u9762\u3001\u30ED\u30B4\u306A\u3069",
     chip1: "\u914D\u4FE1\u30AA\u30FC\u30D0\u30FC\u30EC\u30A4", caption1: "\u914D\u4FE1\u958B\u59CB\u753B\u9762", captionBrb: "\u96E2\u5E2D\u753B\u9762", captionEndingSoon: "\u914D\u4FE1\u7D42\u4E86\u753B\u9762",
@@ -364,16 +342,6 @@ const AR_I18N = {
     commissionFailTitle: "No se pudo enviar autom\u00E1ticamente",
     commissionFailText: "Algo fall\u00F3 por el camino. No se ha perdido nada: copia los detalles de abajo y env\u00EDamelos por el Discord de AlbiRei.",
     commissionDiscordBtn: "Abrir Discord",
-    orderBellLabel: "Tu pedido",
-    orderPanelTitle: "Tu pedido",
-    orderCodeLabel: "C\u00F3digo del pedido",
-    orderStatusLabel: "Estado",
-    orderNoteLabel: "Nota de AlbiRei",
-    orderInvoiceBtn: "Abrir factura",
-    orderLoadingText: "Cargando\u2026",
-    orderNotFound: "Todav\u00EDa no hay nada para este c\u00F3digo. Si acabas de recibirlo, vuelve a mirar un poco m\u00E1s tarde.",
-    orderFailedText: "No se pudo cargar tu pedido ahora mismo. Int\u00E9ntalo de nuevo en un momento.",
-    orderForgetBtn: "Olvidar este pedido",
     commissionErrorAgree: "Marca la casilla de arriba antes de enviar.",
     portfolioHeading: "Portafolio", portfolioSub: "Un vistazo a trabajos recientes \u2014 ilustraciones, overlays, logos y m\u00E1s",
     chip1: "Overlay de Stream", caption1: "Pantalla de Inicio", captionBrb: "Pantalla de Regreso", captionEndingSoon: "Pantalla de Finalizaci\u00F3n",
@@ -465,16 +433,6 @@ const AR_I18N = {
     commissionFailTitle: "Envoi automatique impossible",
     commissionFailText: "Un probl\u00E8me est survenu en chemin. Rien n'est perdu : copiez les d\u00E9tails ci-dessous et envoyez-les-moi sur le Discord d'AlbiRei.",
     commissionDiscordBtn: "Ouvrir Discord",
-    orderBellLabel: "Votre commande",
-    orderPanelTitle: "Votre commande",
-    orderCodeLabel: "Code de commande",
-    orderStatusLabel: "Statut",
-    orderNoteLabel: "Note d'AlbiRei",
-    orderInvoiceBtn: "Ouvrir la facture",
-    orderLoadingText: "Chargement\u2026",
-    orderNotFound: "Rien pour ce code pour le moment. Si vous venez de le recevoir, revenez un peu plus tard.",
-    orderFailedText: "Votre commande n'a pas pu \u00EAtre charg\u00E9e pour le moment. R\u00E9essayez dans un instant.",
-    orderForgetBtn: "Oublier cette commande",
     commissionErrorAgree: "Veuillez cocher la case ci-dessus avant d'envoyer.",
     portfolioHeading: "Portfolio", portfolioSub: "Un aper\u00E7u des travaux r\u00E9cents \u2014 illustrations, overlays, logos et plus",
     chip1: "Overlay de Stream", caption1: "\u00C9cran de D\u00E9marrage", captionBrb: "\u00C9cran de Pause", captionEndingSoon: "\u00C9cran de Fin",
@@ -566,16 +524,6 @@ const AR_I18N = {
     commissionFailTitle: "Automatisches Senden nicht m\u00F6glich",
     commissionFailText: "Unterwegs ist etwas schiefgelaufen. Nichts ist verloren: Kopiere die Angaben unten und schicke sie mir im AlbiRei-Discord.",
     commissionDiscordBtn: "Discord \u00F6ffnen",
-    orderBellLabel: "Deine Bestellung",
-    orderPanelTitle: "Deine Bestellung",
-    orderCodeLabel: "Bestellcode",
-    orderStatusLabel: "Status",
-    orderNoteLabel: "Nachricht von AlbiRei",
-    orderInvoiceBtn: "Rechnung \u00F6ffnen",
-    orderLoadingText: "Wird geladen\u2026",
-    orderNotFound: "F\u00FCr diesen Code gibt es noch nichts. Wenn du ihn gerade erst erhalten hast, schau etwas sp\u00E4ter noch einmal nach.",
-    orderFailedText: "Deine Bestellung konnte gerade nicht geladen werden. Bitte versuche es gleich noch einmal.",
-    orderForgetBtn: "Diese Bestellung vergessen",
     commissionErrorAgree: "Bitte aktiviere oben das K\u00E4stchen, bevor du sendest.",
     portfolioHeading: "Portfolio", portfolioSub: "Ein Einblick in aktuelle Arbeiten \u2014 Illustrationen, Overlays, Logos und mehr",
     chip1: "Stream-Overlay", caption1: "Startbildschirm", captionBrb: "Pausenbildschirm", captionEndingSoon: "Endbildschirm",
@@ -605,7 +553,6 @@ const AR_I18N = {
 };
 class Component extends DCLogic {
   componentDidMount() {
-    this.initOrder();
     this._reduced = window.matchMedia('(prefers-reduced-motion: reduce)');
     this._finish = () => {
       clearInterval(this._tick);
@@ -724,71 +671,6 @@ class Component extends DCLogic {
   openContact() { this.setState({ contactOpen: true }); }
   goToTermsPage() { this.setState({ viewTerms: true }); window.scrollTo(0, 0); }
   backToSite() { this.setState({ viewTerms: false }); }
-  initOrder() {
-    let code = null;
-    try {
-      const fromUrl = new URLSearchParams(window.location.search).get('pesanan');
-      if (fromUrl) {
-        code = fromUrl.trim().slice(0, 40);
-        window.localStorage.setItem(AR_ORDER_KEY, code);
-        const clean = window.location.pathname + window.location.hash;
-        window.history.replaceState(null, '', clean);
-      } else {
-        code = window.localStorage.getItem(AR_ORDER_KEY);
-      }
-    } catch (err) {
-      code = null;
-    }
-    if (!code) return;
-    this.setState({ orderCode: code });
-    fetch('pesanan.txt?t=' + Date.now(), { cache: 'no-store' })
-      .then((res) => (res && res.ok ? res.text() : Promise.reject(new Error('gagal'))))
-      .then((text) => this.applyOrder(code, this.parseOrders(text)[code.toLowerCase()] ?? null))
-      .catch(() => this.setState({ orderLoaded: true, orderFailed: true }));
-  }
-  parseOrders(text) {
-    const out = {};
-    String(text).split(/\r?\n/).forEach((line) => {
-      const row = line.trim();
-      if (!row || row.charAt(0) === '#') return;
-      const cols = row.split('|').map((c) => c.trim());
-      if (!cols[0]) return;
-      out[cols[0].toLowerCase()] = {
-        kode: cols[0],
-        status: cols[1] ?? '',
-        catatan: cols[2] ?? '',
-        invoice: /^https?:\/\//i.test(cols[3] ?? '') ? cols[3] : '',
-      };
-    });
-    return out;
-  }
-  applyOrder(code, order) {
-    let unread = false;
-    if (order) {
-      const stamp = (order.status ?? '') + '\u0001' + (order.catatan ?? '') + '\u0001' + (order.invoice ?? '');
-      try {
-        unread = window.localStorage.getItem(AR_ORDER_SEEN_KEY + code) !== stamp;
-      } catch (err) {
-        unread = true;
-      }
-      this._orderStamp = stamp;
-    }
-    this.setState({ orderCode: code, order, orderLoaded: true, orderFailed: false, orderUnread: unread });
-  }
-  openOrderPanel() {
-    try {
-      if (this._orderStamp) window.localStorage.setItem(AR_ORDER_SEEN_KEY + this.state.orderCode, this._orderStamp);
-    } catch (err) { /* penyimpanan browser ditolak, abaikan */ }
-    this.setState({ orderPanelOpen: true, orderUnread: false });
-  }
-  closeOrderPanel() { this.setState({ orderPanelOpen: false }); }
-  forgetOrder() {
-    try {
-      window.localStorage.removeItem(AR_ORDER_KEY);
-      window.localStorage.removeItem(AR_ORDER_SEEN_KEY + this.state.orderCode);
-    } catch (err) { /* penyimpanan browser ditolak, abaikan */ }
-    this.setState({ orderCode: null, order: null, orderPanelOpen: false, orderUnread: false, orderLoaded: false });
-  }
   openCommission() { this.setState({ commissionOpen: true, commissionStage: null, commissionError: false }); }
   closeCommission() { this.setState({ commissionOpen: false }); }
   openCommissionFromContact() { this.setState({ contactOpen: false, commissionOpen: true, commissionStage: null, commissionError: false }); }
@@ -1152,20 +1034,6 @@ class Component extends DCLogic {
     const logoTotal = 40 + (this.state.logoComplex ? 40 : 0) + (this.state.logoLoop ? 50 : 0) + (this.state.logoPet ? 15 : 0) + (this.state.logoPsd ? 50 : 0) + rushFee;
     return {
       commissionOpen: !!this.state.commissionOpen,
-      orderBellVisible: !!this.state.orderCode,
-      orderUnread: !!this.state.orderUnread,
-      orderPanelOpen: !!this.state.orderPanelOpen,
-      orderLoading: !!this.state.orderCode && !this.state.orderLoaded,
-      orderFailed: !!this.state.orderFailed,
-      orderMissing: !!this.state.orderLoaded && !this.state.orderFailed && !this.state.order,
-      orderFound: !!this.state.order,
-      orderCodeText: this.state.orderCode ?? '',
-      orderStatusText: (this.state.order && this.state.order.status) || '',
-      orderNoteText: (this.state.order && this.state.order.catatan) || '',
-      orderInvoiceUrl: (this.state.order && this.state.order.invoice) || '',
-      openOrderPanel: this.openOrderPanel.bind(this),
-      closeOrderPanel: this.closeOrderPanel.bind(this),
-      forgetOrder: this.forgetOrder.bind(this),
       openCommission: this.openCommission.bind(this),
       closeCommission: this.closeCommission.bind(this),
       openCommissionFromContact: this.openCommissionFromContact.bind(this),
@@ -1414,12 +1282,6 @@ const ArApp = (vals) => html`
       <a href="#support" onClick="${vals.backToSite}" class="ar-nav-link" style="color: ${vals.colorDeepSea}; font-weight: 600;">${vals.navSupport}</a>
       <a href="#review" onClick="${vals.backToSite}" class="ar-nav-link" style="color: ${vals.colorDeepSea}; font-weight: 600;">${vals.navReview}</a>
       <a onClick="${vals.goToTermsPage}" class="ar-nav-link" style="cursor: pointer; color: ${vals.colorDeepSea}; font-weight: 600;">${vals.navTerms}</a>
-      ${vals.orderBellVisible ? html`
-      <button onClick="${vals.openOrderPanel}" type="button" aria-label="${vals.orderBellLabel}" title="${vals.orderBellLabel}" style="position: relative; background: #ffffff; border: 2px solid ${vals.colorOcean}; width: 42px; height: 42px; border-radius: 999px; cursor: pointer; display: inline-flex; align-items: center; justify-content: center; padding: 0; flex: none;">
-        <svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="${vals.colorDeepSea}" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M18 8A6 6 0 0 0 6 8c0 7-3 9-3 9h18s-3-2-3-9"></path><path d="M13.73 21a2 2 0 0 1-3.46 0"></path></svg>
-        ${vals.orderUnread ? html`<span style="position: absolute; top: -1px; right: -1px; width: 13px; height: 13px; border-radius: 999px; background: #D9534F; border: 2px solid ${vals.colorSand};"></span>` : null}
-      </button>
-      ` : null}
       <select onChange="${vals.changeLang}" value="${vals.lang}" aria-label="Language" style="border: 2px solid ${vals.colorOcean}; background: #ffffff; color: ${vals.colorDeepSea}; font-weight: 700; font-size: 13px; padding: 8px 12px; border-radius: 999px; cursor: pointer;">
         <option value="en">EN</option>
         <option value="ja">日本語</option>
@@ -3334,40 +3196,6 @@ const ArApp = (vals) => html`
   ` : null}
 
   
-  ${vals.orderPanelOpen ? html`
-  <div onClick="${vals.closeOrderPanel}" style="position: fixed; inset: 0; z-index: 210; background: rgba(23,42,54,0.55); display: flex; align-items: center; justify-content: center; padding: 24px;">
-  <div onClick="${vals.stopPropagation}" style="background: ${vals.colorSand}; max-width: 460px; width: 100%; max-height: 86vh; overflow: auto; border-radius: 24px; box-shadow: 0 30px 80px rgba(13,30,41,0.4); padding: 40px 32px 32px; position: relative;">
-    <button onClick="${vals.closeOrderPanel}" aria-label="Close" style="position: absolute; top: 14px; right: 16px; background: none; border: none; cursor: pointer; font-size: 22px; color: ${vals.colorDeepSea}; line-height: 1; opacity: 0.6;">✕</button>
-    <h2 style="font-family: 'Fraunces', sans-serif; font-size: 24px; color: ${vals.colorDeepSea}; margin: 0 0 20px;">${vals.orderPanelTitle}</h2>
-    <div style="background: #ffffff; border-radius: 18px; padding: 22px; box-shadow: 0 10px 30px rgba(49,93,120,0.12);">
-      <p style="margin: 0 0 4px; font-size: 11px; letter-spacing: 2px; text-transform: uppercase; color: ${vals.colorOcean}; font-weight: 700;">${vals.orderCodeLabel}</p>
-      <p style="margin: 0 0 18px; font-family: 'Jost', sans-serif; font-size: 16px; font-weight: 700; color: ${vals.colorDeepSea}; letter-spacing: 1px;">${vals.orderCodeText}</p>
-      ${vals.orderLoading ? html`
-      <p style="margin: 0; color: ${vals.colorDeepSea}; opacity: 0.75;">${vals.orderLoadingText}</p>
-      ` : null}
-      ${vals.orderFailed ? html`
-      <p style="margin: 0; color: ${vals.colorDeepSea}; opacity: 0.85; line-height: 1.7;">${vals.orderFailedText}</p>
-      ` : null}
-      ${vals.orderMissing ? html`
-      <p style="margin: 0; color: ${vals.colorDeepSea}; opacity: 0.85; line-height: 1.7;">${vals.orderNotFound}</p>
-      ` : null}
-      ${vals.orderFound ? html`
-      <p style="margin: 0 0 4px; font-size: 11px; letter-spacing: 2px; text-transform: uppercase; color: ${vals.colorOcean}; font-weight: 700;">${vals.orderStatusLabel}</p>
-      <p style="margin: 0 0 18px; font-family: 'Fraunces', sans-serif; font-size: 20px; color: ${vals.colorDeepSea};">${vals.orderStatusText}</p>
-      ${vals.orderNoteText ? html`
-      <p style="margin: 0 0 4px; font-size: 11px; letter-spacing: 2px; text-transform: uppercase; color: ${vals.colorOcean}; font-weight: 700;">${vals.orderNoteLabel}</p>
-      <p style="margin: 0 0 18px; color: ${vals.colorDeepSea}; opacity: 0.85; line-height: 1.7;">${vals.orderNoteText}</p>
-      ` : null}
-      ${vals.orderInvoiceUrl ? html`
-      <a href="${vals.orderInvoiceUrl}" target="_blank" rel="noopener noreferrer" class="ar-btn-filled" style="display: inline-block; background: ${vals.colorDeepSea}; color: #ffffff; padding: 11px 24px; border-radius: 999px; font-weight: 700; font-family: 'Jost', sans-serif; font-size: 14px; text-decoration: none;">${vals.orderInvoiceBtn}</a>
-      ` : null}
-      ` : null}
-    </div>
-    <button onClick="${vals.forgetOrder}" type="button" style="margin-top: 16px; background: none; border: none; cursor: pointer; color: ${vals.colorDeepSea}; opacity: 0.6; font-family: 'Jost', sans-serif; font-size: 13px; text-decoration: underline; padding: 4px;">${vals.orderForgetBtn}</button>
-  </div>
-  </div>
-  ` : null}
-
   ${vals.commissionOpen ? html`
   <div onClick="${vals.closeCommission}" style="position: fixed; inset: 0; z-index: 200; background: rgba(23,42,54,0.55); display: flex; align-items: center; justify-content: center; padding: 24px;">
   <div onClick="${vals.stopPropagation}" style="background: ${vals.colorSand}; max-width: 760px; width: 100%; max-height: 90vh; overflow: auto; border-radius: 28px; box-shadow: 0 30px 80px rgba(13,30,41,0.4); padding: 56px 40px 48px; position: relative;">
