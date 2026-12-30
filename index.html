@@ -143,6 +143,7 @@ const AR_I18N = {
     commissionOptionOther: "Other", commissionUsageLabel: "How will it be used?",
     commissionUsagePersonal: "Personal use", commissionUsagePersonalSub: "Profile pictures, private enjoyment",
     commissionUsageCommercial: "Commercial use", commissionUsageCommercialSub: "Streaming, merchandise, promotion",
+    commissionCommercialNote: "Commercial use adds $100",
     commissionTurnaroundLabel: "Turnaround", commissionTurnaroundStandard: "Standard",
     commissionTurnaroundStandardSub: "Queued normally", commissionTurnaroundRush: "Rush",
     commissionTurnaroundRushSub: "Priority \u2014 extra fee may apply",
@@ -234,6 +235,7 @@ const AR_I18N = {
     commissionOptionOther: "\u305D\u306E\u4ED6", commissionUsageLabel: "\u4F7F\u7528\u76EE\u7684\u306F\uFF1F",
     commissionUsagePersonal: "\u500B\u4EBA\u5229\u7528", commissionUsagePersonalSub: "\u30D7\u30ED\u30D5\u30A3\u30FC\u30EB\u753B\u50CF\u30FB\u500B\u4EBA\u9451\u8CDE",
     commissionUsageCommercial: "\u5546\u7528\u5229\u7528", commissionUsageCommercialSub: "\u914D\u4FE1\u30FB\u30B0\u30C3\u30BA\u30FB\u5BA3\u4F1D",
+    commissionCommercialNote: "\u5546\u7528\u5229\u7528\u306F +$100",
     commissionTurnaroundLabel: "\u7D0D\u671F", commissionTurnaroundStandard: "\u901A\u5E38",
     commissionTurnaroundStandardSub: "\u901A\u5E38\u306E\u5217\u306B\u4E26\u3073\u307E\u3059", commissionTurnaroundRush: "\u6025\u304E",
     commissionTurnaroundRushSub: "\u512A\u5148\u5BFE\u5FDC\uFF08\u8FFD\u52A0\u6599\u91D1\u306E\u5834\u5408\u3042\u308A\uFF09",
@@ -325,6 +327,7 @@ const AR_I18N = {
     commissionOptionOther: "Otro", commissionUsageLabel: "\u00BFC\u00F3mo se usar\u00E1?",
     commissionUsagePersonal: "Uso personal", commissionUsagePersonalSub: "Fotos de perfil, disfrute privado",
     commissionUsageCommercial: "Uso comercial", commissionUsageCommercialSub: "Streaming, merchandising, promoci\u00F3n",
+    commissionCommercialNote: "El uso comercial suma $100",
     commissionTurnaroundLabel: "Tiempo de entrega", commissionTurnaroundStandard: "Est\u00E1ndar",
     commissionTurnaroundStandardSub: "En la cola normal", commissionTurnaroundRush: "Urgente",
     commissionTurnaroundRushSub: "Prioridad \u2014 puede tener costo extra",
@@ -416,6 +419,7 @@ const AR_I18N = {
     commissionOptionOther: "Autre", commissionUsageLabel: "Quel sera l'usage ?",
     commissionUsagePersonal: "Usage personnel", commissionUsagePersonalSub: "Photos de profil, usage priv\u00E9",
     commissionUsageCommercial: "Usage commercial", commissionUsageCommercialSub: "Streaming, produits d\u00E9riv\u00E9s, promotion",
+    commissionCommercialNote: "L'usage commercial ajoute 100 $",
     commissionTurnaroundLabel: "D\u00E9lai", commissionTurnaroundStandard: "Standard",
     commissionTurnaroundStandardSub: "File d'attente normale", commissionTurnaroundRush: "Urgent",
     commissionTurnaroundRushSub: "Priorit\u00E9 \u2014 frais suppl\u00E9mentaires possibles",
@@ -507,6 +511,7 @@ const AR_I18N = {
     commissionOptionOther: "Sonstiges", commissionUsageLabel: "Wie wird es genutzt?",
     commissionUsagePersonal: "Private Nutzung", commissionUsagePersonalSub: "Profilbilder, privates Vergn\u00FCgen",
     commissionUsageCommercial: "Kommerzielle Nutzung", commissionUsageCommercialSub: "Streaming, Merchandise, Werbung",
+    commissionCommercialNote: "Kommerzielle Nutzung: +$100",
     commissionTurnaroundLabel: "Bearbeitungszeit", commissionTurnaroundStandard: "Standard",
     commissionTurnaroundStandardSub: "Normale Warteschlange", commissionTurnaroundRush: "Express",
     commissionTurnaroundRushSub: "Vorrang \u2014 Aufpreis m\u00F6glich",
@@ -770,6 +775,7 @@ class Component extends DCLogic {
       if (this.state.logoPet) items.push({ label: 'Additional Pet', amount: 15 });
       if (this.state.logoPsd) items.push({ label: 'PSD File', amount: 50 });
     }
+    if (items.length && this.state.commissionUsage === 'commercial') items.push({ label: 'Commercial Use', amount: 100 });
     if (items.length && rushFee) items.push({ label: 'Rush Fee', amount: rushFee });
     const money = (n) => '$' + (Number.isInteger(n) ? String(n) : n.toFixed(2));
     let invoiceBlock;
@@ -1044,9 +1050,10 @@ class Component extends DCLogic {
     const body = this.state.calcBody ?? 'bust';
     const bodyCost = body === 'half' ? 20 : body === 'full' ? 40 : 0;
     const streamAddTextCount = this.state.calcAddTextCount ?? 0;
-    const streamTotal = 50 + bodyCost + (this.state.calcBgComplex ? 45 : 0) + (this.state.calcAnimation ? 75 : 0) + streamAddTextCount * 15 + rushFee;
-    const bgTotal = 95 + (this.state.bgComplex ? 50 : 0) + (this.state.bgLoop ? 75 : 0) + (this.state.bgNight ? 47.5 : 0) + (this.state.bgPsd ? 50 : 0) + rushFee;
-    const logoTotal = 40 + (this.state.logoComplex ? 40 : 0) + (this.state.logoLoop ? 50 : 0) + (this.state.logoPet ? 15 : 0) + (this.state.logoPsd ? 50 : 0) + rushFee;
+    const commercialFee = this.state.commissionUsage === 'commercial' ? 100 : 0;
+    const streamTotal = 50 + bodyCost + (this.state.calcBgComplex ? 45 : 0) + (this.state.calcAnimation ? 75 : 0) + streamAddTextCount * 15 + commercialFee + rushFee;
+    const bgTotal = 95 + (this.state.bgComplex ? 50 : 0) + (this.state.bgLoop ? 75 : 0) + (this.state.bgNight ? 47.5 : 0) + (this.state.bgPsd ? 50 : 0) + commercialFee + rushFee;
+    const logoTotal = 40 + (this.state.logoComplex ? 40 : 0) + (this.state.logoLoop ? 50 : 0) + (this.state.logoPet ? 15 : 0) + (this.state.logoPsd ? 50 : 0) + commercialFee + rushFee;
     return {
       commissionOpen: !!this.state.commissionOpen,
       openCommission: this.openCommission.bind(this),
@@ -3065,6 +3072,7 @@ const ArApp = (vals) => html`
         <div>
           <p style="margin: 0; color: ${vals.colorDeepSea}; opacity: 0.65; font-size: 12px; text-transform: uppercase; letter-spacing: 1px; font-weight: 700;">${vals.pricingEstimate}</p>
           <p style="margin: 2px 0 0; font-family: 'Fraunces', sans-serif; font-size: 32px; color: ${vals.colorDeepSea};">${vals.calcTotal}</p>
+          <p style="margin: 4px 0 0; color: ${vals.colorDeepSea}; opacity: 0.6; font-size: 11px;">${vals.commissionCommercialNote}</p>
         </div>
         <button onClick="${vals.openCommissionFromCalc}" class="ar-btn-filled" style="background: ${vals.colorDeepSea}; color: #ffffff; padding: 14px 26px; border-radius: 999px; font-weight: 700; border: none; cursor: pointer; font-family: 'Jost', sans-serif; font-size: 15px;">${vals.pricingRequestCta} →</button>
       </div>
@@ -3106,6 +3114,7 @@ const ArApp = (vals) => html`
         <div>
           <p style="margin: 0; color: ${vals.colorDeepSea}; opacity: 0.65; font-size: 12px; text-transform: uppercase; letter-spacing: 1px; font-weight: 700;">${vals.pricingEstimate}</p>
           <p style="margin: 2px 0 0; font-family: 'Fraunces', sans-serif; font-size: 32px; color: ${vals.colorDeepSea};">${vals.bgCalcTotal}</p>
+          <p style="margin: 4px 0 0; color: ${vals.colorDeepSea}; opacity: 0.6; font-size: 11px;">${vals.commissionCommercialNote}</p>
         </div>
         <button onClick="${vals.openCommissionFromBgCalc}" class="ar-btn-filled" style="background: ${vals.colorDeepSea}; color: #ffffff; padding: 14px 26px; border-radius: 999px; font-weight: 700; border: none; cursor: pointer; font-family: 'Jost', sans-serif; font-size: 15px;">${vals.pricingRequestCta} →</button>
       </div>
@@ -3147,6 +3156,7 @@ const ArApp = (vals) => html`
         <div>
           <p style="margin: 0; color: ${vals.colorDeepSea}; opacity: 0.65; font-size: 12px; text-transform: uppercase; letter-spacing: 1px; font-weight: 700;">${vals.pricingEstimate}</p>
           <p style="margin: 2px 0 0; font-family: 'Fraunces', sans-serif; font-size: 32px; color: ${vals.colorDeepSea};">${vals.logoCalcTotal}</p>
+          <p style="margin: 4px 0 0; color: ${vals.colorDeepSea}; opacity: 0.6; font-size: 11px;">${vals.commissionCommercialNote}</p>
         </div>
         <button onClick="${vals.openCommissionFromLogoCalc}" class="ar-btn-filled" style="background: ${vals.colorDeepSea}; color: #ffffff; padding: 14px 26px; border-radius: 999px; font-weight: 700; border: none; cursor: pointer; font-family: 'Jost', sans-serif; font-size: 15px;">${vals.pricingRequestCta} →</button>
       </div>
@@ -3432,6 +3442,7 @@ const ArApp = (vals) => html`
                 <div onClick="${vals.setUsageCommercial}" style="flex: 1 1 180px; cursor: pointer; border: 2px solid ${vals.usageCommercialBorder}; background: ${vals.usageCommercialBg}; border-radius: 14px; padding: 14px 16px;">
                   <p style="margin: 0 0 2px; font-weight: 700; color: ${vals.colorDeepSea}; font-size: 14px;">${vals.commissionUsageCommercial}</p>
                   <p style="margin: 0; color: ${vals.colorDeepSea}; opacity: 0.65; font-size: 12px;">${vals.commissionUsageCommercialSub}</p>
+                  <p style="margin: 5px 0 0; font-weight: 700; color: ${vals.colorOcean}; font-size: 12px;">+$100</p>
                 </div>
               </div>
             </div>
